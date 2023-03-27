@@ -1,5 +1,5 @@
 # The Project
-* Need to be able to access mgmt02 through a VPN server (on jump)
+* Need to be able to access mgmt02 with RDP enabled using a VPN server (on jump)
 * Create a video to show the use case
 
 ## Requirements
@@ -15,5 +15,5 @@
 ### Concerns
 * WireGuard might be limited by its 2FA compatibility. There may be solutions to this, but going to proceed for now.
 
-# WireGuard 
+## WireGuard 
 
