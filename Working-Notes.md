@@ -1,11 +1,12 @@
-# Requirements
+# The Project
+* Need to be able to access mgmt02 through a VPN server (on jump)
+* Create a video to show the use case
+
+## Requirements
 * Multiple Authentication steps (password + 2FA token?)
 * Deploy on edge01 or jump (I will probably use jump on DMZ segment)
 * Create any new firewall rules (and possibly zones) to enable the DMZ based VPN server to connect to MGMT02 (DMZ-to-MGMT???)
 
-**Overall**
-* Need to be able to access mgmt02 through a VPN server (on jump)
-* Create a video to show the use case
 
 # Notes and Workflow
 ## Identifying a solution
