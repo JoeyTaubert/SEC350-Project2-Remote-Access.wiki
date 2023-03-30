@@ -34,14 +34,24 @@ The WireGuard VPN protocol creates an encrypted tunnel between your computer and
 
 When it was released, it was released specifically for the Linux kernel. It did not need to work in the userspace at all. This allows WireGuard to work faster, and more securely. 
 
-### (From Avast) How to set up a WireGuard VPN server
-1. [Set up a VPN connection](https://www.avast.com/c-how-to-set-up-a-vpn) on your computer.
-2. Download and install WireGuard on your VPN.
-3. Downloading the WireGuard VPN client in order to set up a WireGuard VPN server.
-4. Generate server and client keys.
-5. Generate server and client configs.
-6. Enable the WireGuard interface on the server.
-7. Enable IP forwarding on the server.
-8. Configure server networking and a [firewall](https://www.avast.com/c-what-is-a-firewall).
-9. Configure your Domain Name System (DNS).
-10. Configure clients on WireGuard.
+### How to set up a WireGuard tunnel
+1. Create private key using **wg genkey** tool (on both devices)
+<br><code>wg genkey > private</code>
+<br>💡 May need to specify **umask 077** prior
+2. On peer2, issue the following command:
+<br><code>wg pubkey < private</code>
+3. Add a new network interface for WireGuard (on both devices)
+<br><code># ip link add wg0 type wireguard</code>
+4. Assign an IP address for the VPN network (on both devices with different IPs)
+<br><code>ip addr add 10.0.0.1/24 dev wg0</code>
+5. Link the private key (on both devices):
+<br><code>wg set wg0 private-key ./private</code>
+6. Set the wg interface to up (on both devices)
+<br><code>ip link set wg0 up</code>
+<br>💡Check wg0 interface with **ip a**
+7. Copy the public key of peer2
+8. On peer 1, initiate the tunnel with:
+<br><code>wg set wg0 peer *(PUBLIC KEY OF PEER 2)* allowed-ips *(VPN IP FOR PEER 2)*/32 endpoint *(IP OF PEER 2)*:*(LISTENING PORT)*</code>
+9. On peer 2, initiate the tunnel with: 
+<br><code>wg set wg0 peer *(PUBLIC KEY OF PEER 1)* allowed-ips *(VPN IP FOR PEER 1)*/32 endpoint *(IP OF PEER 1)*:*(LISTENING PORT)*</code>
+10. Ping from peer 1 to peer 2 to verify connectivity
