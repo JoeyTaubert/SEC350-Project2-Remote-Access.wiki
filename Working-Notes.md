@@ -1,5 +1,5 @@
 # The Project
-* Need to be able to access mgmt02 with RDP enabled using a VPN server (on jump)
+* Need to be able to access mgmt02 with RDP enabled using a VPN tunnel (on jump)
 * Create a video to show the use case
 
 ## Requirements
