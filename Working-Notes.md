@@ -56,3 +56,5 @@ When it was released, it was released specifically for the Linux kernel. It did 
 <br><code>wg set wg0 peer *(PUBLIC KEY OF PEER 1)* allowed-ips *(VPN IP FOR PEER 1)*/32 endpoint *(IP OF PEER 1)*:*(LISTENING PORT)*</code>
 10. Ping from peer 1 to peer 2 to verify connectivity
 <br>💡 Also check status of connection using **wg** command
+
+### Required Firewall Changes
