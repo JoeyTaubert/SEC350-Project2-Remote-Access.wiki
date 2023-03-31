@@ -49,7 +49,7 @@
 <pre>
 [Interface]
 PrivateKey = (redacted)
-Address = 10.0.17.18/32
+Address = 192.168.0.2/32
 DNS = 10.0.17.118
 
 [Peer]
