@@ -15,7 +15,7 @@
 <br><code>commit</code>
 <br><code>save</code>
 
-4. Generate the private key
+4. Generate the private key 
 <br><code>umask 077</code>
 <br><code>wg genkey > private</code>
 💡 **umask 077** allows only the current user to have read/write/execute access on a file. This only holds true for the terminal session.
@@ -33,9 +33,17 @@
 💡 Use **ip a** to check that the interface is properly configured
 
 8. Initiate the tunnel
-<br><code>wg set wg0 peer (PUBKEY OF TRAVELER) allowed-ips 192.168.0.2/32 endpoint 172.16.50.2:(LISTENING PORT)</code>
+<br><code>wg</code>
+💡 Gets private/public key and listening port
+<br><code>wg set wg0 peer (PUBKEY OF TRAVELER) allowed-ips 192.168.0.2/32 endpoint 10.0.17.118:(LISTENING PORT)</code>
 
 
+## Peer 2 (Traveler)
+
+
+## Firewall Config
+### edge01
+### fw-mgmt
 
 <br><code></code>
 💡
