@@ -58,3 +58,4 @@ When it was released, it was released specifically for the Linux kernel. It did 
 <br>💡 Also check status of connection using **wg** command
 
 ### Required Firewall Changes
+Set up port forwarding: In order to use RDP, you will need to set up port forwarding on the server to allow traffic through the VPN to the RDP port on the remote machine.
