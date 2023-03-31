@@ -35,7 +35,7 @@
 8. Initiate the tunnel (Need to complete up to step 2 on Peer 2 for this)
 <br><code>wg</code>
 <br>💡 Gets private/public key and listening port
-<br><code>wg set wg0 peer (PUBKEY OF TRAVELER) allowed-ips 192.168.0.2/32 endpoint 10.0.17.118:(LISTENING PORT)</code>
+<br><code>wg set wg0 peer 3wulVVYff0mWJVsbxjU6nOE4YrQlPCEXed7h0fIKbng= allowed-ips 192.168.0.2/32 endpoint 10.0.17.118:41695</code>
 
 
 ## Peer 2 (Traveler)
@@ -47,7 +47,15 @@
 
 4. Import the following configuration
 <pre>
+[Interface]
+PrivateKey = (redacted)
+Address = 10.0.17.18/32
+DNS = 10.0.17.118
 
+[Peer]
+PublicKey = 3wulVVYff0mWJVsbxjU6nOE4YrQlPCEXed7h0fIKbng=
+AllowedIPs = 192.168.0.0/24
+Endpoint = 10.0.17.118:41695
 </pre>
 
 5. Activate the tunnel
