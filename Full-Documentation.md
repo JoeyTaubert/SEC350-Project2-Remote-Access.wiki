@@ -32,14 +32,25 @@
 <br><code>ip link set wg0 up</code>
 💡 Use **ip a** to check that the interface is properly configured
 
-8. Initiate the tunnel
+8. Initiate the tunnel (Need to complete up to step 2 on Peer 2 for this)
 <br><code>wg</code>
 💡 Gets private/public key and listening port
 <br><code>wg set wg0 peer (PUBKEY OF TRAVELER) allowed-ips 192.168.0.2/32 endpoint 10.0.17.118:(LISTENING PORT)</code>
 
 
 ## Peer 2 (Traveler)
+1. Download and run WireGuard client from [wireguard.com](https://download.wireguard.com/windows-client/)
 
+2. In the client, hit CTRL + N to create a new empty tunnel
+
+3. Name the tunnel **wg0**
+
+4. Import the following configuration
+<pre>
+
+</pre>
+
+5. Activate the tunnel
 
 ## Firewall Config
 ### edge01
