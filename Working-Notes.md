@@ -57,5 +57,7 @@ When it was released, it was released specifically for the Linux kernel. It did 
 10. Ping from peer 1 to peer 2 to verify connectivity
 <br>💡 Also check status of connection using **wg** command
 
+[For Windows Client config as peer 2](https://www.makeuseof.com/how-to-set-up-wireguard-windows/)
+
 ### Required Firewall Changes
 Set up port forwarding: In order to use RDP, you will need to set up port forwarding on the server to allow traffic through the VPN to the RDP port on the remote machine.
