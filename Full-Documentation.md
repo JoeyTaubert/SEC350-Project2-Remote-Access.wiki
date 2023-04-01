@@ -71,26 +71,15 @@ PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERAD
 11. Open listening port on ufw (not needed as ufw is not on for us)
 <br><code>ufw allow 33333/udp</code>
 
--=-=-=-=-=-=-=-=-=-=-=
-5. Set up a new network interface called **wg0**
-<br><code>ip link add wg0 type wireguard</code>
-<br><code>ip addr add 192.168.0.1/24 dev wg0</code>
-<br>💡 I will be using the 192.168.0.0/24 network for my VPN
+(Start configuring the client here)
 
-6. Link the private key to the network interface
-<br><code>wg set wg0 private-key ./private</code>
-
-7. Set the **wg0** interface to up
-<br><code>ip link set wg0 up</code>
-<br>💡 Use **ip a** to check that the interface is properly configured
-
--=--=-=-=-=-=--=-=-=-=
-
-8. Initiate the tunnel (Need to complete up to step 2 on Peer 2 for this)
+12. Initiate the tunnel 
 <br><code>wg</code>
 <br>💡 Gets private/public key and listening port
 <br><code>wg set wg0 peer 3wulVVYff0mWJVsbxjU6nOE4YrQlPCEXed7h0fIKbng= allowed-ips 192.168.0.2</code>
 
+13. Save the configuration
+<br><code>wg-quick save wg0</code>
 
 ## Peer 2 (Traveler)
 1. Download and run WireGuard client from [wireguard.com](https://download.wireguard.com/windows-client/)
@@ -111,11 +100,12 @@ AllowedIPs = 192.168.0.0/24
 Endpoint = 10.0.17.118:33333
 </pre>
 
-5. Jump to step 12 of server configuration above
+5. Jump to step 12 + 13 of server configuration above
 
 6. Activate the tunnel
 
 ## Firewall Config
+These changes are required for the RDP part of the configuration
 ### edge01
 ### fw-mgmt
 
