@@ -52,7 +52,7 @@ PostUp = iptables -t nat -A POSTROUTING -o ens160 -j MASQUERADE
 
 PostDown = iptables -D FORWARD -i wg0 -j ACCEPT
 
-PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERAD
+PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE
 </pre>
 
 8. Change permissions on the privatekey and wg0.conf
