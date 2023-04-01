@@ -73,7 +73,7 @@ PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERAD
 
 (Start configuring the client here)
 
-12. Initiate the tunnel 
+12. Initiate the tunnel (need the public key of the client)
 <br><code>wg</code>
 <br>💡 Gets private/public key and listening port
 <br><code>wg set wg0 peer 3wulVVYff0mWJVsbxjU6nOE4YrQlPCEXed7h0fIKbng= allowed-ips 192.168.0.2</code>
@@ -107,6 +107,19 @@ Endpoint = 10.0.17.118:33333
 ## Firewall Config
 ### edge01
 Port forward port of server (33333) to jump 
+<br>set nat destination rule 33 description WireGuard->JUMP
+<br>set nat destination rule 33 destination port 33333
+<br>set nat destination rule 33 inbound-interface eth0
+<br>set nat destination rule 33 protocol udp
+<br>set nat destination rule 33 translation address 172.16.50.4
+<br>set nat destination rule 33 translation port 33333
+
+Add a rule to allow port 33333 on WAN-to-DMZ firewall
+<br>set firewall name WAN-to-DMZ rule 33 action accept
+<br>set firewall name WAN-to-DMZ rule 33 desctiption "Allow 33333/udp"
+<br>set firewall name WAN-to-DMZ rule 33 destination address 172.16.50.4
+<br>set firewall name WAN-to-DMZ rule 33 destination port 33333
+<br>set firewall name WAN-to-DMZ rule 33 protocol udp
 
 ### fw-mgmt
 
