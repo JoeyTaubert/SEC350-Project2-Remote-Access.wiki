@@ -1,5 +1,5 @@
 # How to set up WireGuard VPN tunnel
-## Peer 1 (Jump) Configuration (as root)
+## Server (Jump) Configuration (as root)
 1. Create a 999 rule on *edge01*, DMZ-to-WAN
 <br><code>set firewall name DMZ-to-WAN rule 999 action accept</code>
 <br><code>set firewall name DMZ-to-WAN rule 999 source address 172.16.50.4</code>
@@ -81,7 +81,7 @@ PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERAD
 13. Save the configuration
 <br><code>wg-quick save wg0</code>
 
-## Peer 2 (Traveler)
+## Client (Traveler)
 1. Download and run WireGuard client from [wireguard.com](https://download.wireguard.com/windows-client/)
 
 2. In the client, hit CTRL + N to create a new empty tunnel
