@@ -58,7 +58,7 @@ PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE
 8. Change permissions on the privatekey and wg0.conf
 <br><code>chmod 600 privatekey</code>
 <br><code>chmod 600 wg0.conf</code>
-<br>💡 publickey should have 644 perms
+<br><code>chmod 644 publickey</code>
 
 9. Start the server
 <br><code>systemctl start wg-quick@wg0</code>
