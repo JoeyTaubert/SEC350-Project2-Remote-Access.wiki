@@ -105,8 +105,9 @@ Endpoint = 10.0.17.118:33333
 6. Activate the tunnel
 
 ## Firewall Config
-These changes are required for the RDP part of the configuration
 ### edge01
+Port forward port of server (33333) to jump 
+
 ### fw-mgmt
 
 ## Other Useful Commands
