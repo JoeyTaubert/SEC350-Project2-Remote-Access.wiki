@@ -20,17 +20,17 @@
 <br>Uncomment the line that reads <br><code>#net.ipv4.ip_forward=1</code> and save
 <br>💡 Check this by running the **sysctl -p** command
 
-4. Generate the private key 
+5. Generate the private key 
 <br><code>cd /etc/wireguard</code> (may need to make this directory)
 <br><code>umask 077</code>
 <br><code>wg genkey | tee privatekey | wg pubkey > publickey</code>
 <br>💡 **umask 077** allows only the current user to have read/write/execute access on a file. This only holds true for the terminal session.
 
-5. Create **wg0.conf**
+6. Create **wg0.conf**
 <br><code>touch wg0.conf</code>
 <br><code>vi wg0.conf</code>
 
-6. Add the following config:
+7. Add the following config:
 <pre>
 [Interface]
 ## Address : A private IP address for wg0 interface.
@@ -55,23 +55,23 @@ PostDown = iptables -D FORWARD -i wg0 -j ACCEPT
 PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERAD
 </pre>
 
-7. Change permissions on the privatekey and wg0.conf
+8. Change permissions on the privatekey and wg0.conf
 <br><code>chmod 600 privatekey</code>
 <br><code>chmod 600 wg0.conf</code>
 <br>💡 publickey should have 644 perms
 
-8. Start the server
+9. Start the server
 <br><code>systemctl start wg-quick@wg0</code>
 <br><code>systemctl enable wg-quick@wg0</code>
 <br><code>systemctl status wg-quick@wg0</code>
 
-9. Verify wg0 is up
+10. Verify wg0 is up
 <br><code>wg</code>
 
-10. Open listening port on ufw (not needed as ufw is not on for us)
+11. Open listening port on ufw (not needed as ufw is not on for us)
 <br><code>ufw allow 33333/udp</code>
 
-
+-=-=-=-=-=-=-=-=-=-=-=
 5. Set up a new network interface called **wg0**
 <br><code>ip link add wg0 type wireguard</code>
 <br><code>ip addr add 192.168.0.1/24 dev wg0</code>
@@ -83,6 +83,8 @@ PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERAD
 7. Set the **wg0** interface to up
 <br><code>ip link set wg0 up</code>
 <br>💡 Use **ip a** to check that the interface is properly configured
+
+-=--=-=-=-=-=--=-=-=-=
 
 8. Initiate the tunnel (Need to complete up to step 2 on Peer 2 for this)
 <br><code>wg</code>
