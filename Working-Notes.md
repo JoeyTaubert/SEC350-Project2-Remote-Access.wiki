@@ -18,8 +18,8 @@
 ## WireGuard Config Links
 [WireGuard Quickstart](https://www.wireguard.com/quickstart/)
 <br>[WireGuard Informational Article](https://www.avast.com/c-wireguard-vpn#:~:text=The%20WireGuard%20VPN%20protocol%20works%20by%20using%20state%2Dof%2Dthe,emphasize%20both%20speed%20and%20security.)
-<br>[Server Setup](https://youtu.be/ZMqUyu53PbA)
-<br>[Client Setup](https://youtu.be/u8w6jIdU39s)
+<br>[Server Setup](https://youtu.be/ZMqUyu53PbA) <-- I used this
+<br>[Client Setup](https://youtu.be/u8w6jIdU39s) <-- and this
 
 ### What is WireGuard?
 * Fast, easy to use, and secure open-source VPN protocol
