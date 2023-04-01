@@ -7,7 +7,7 @@
 <br><code>save</code>
 <br>💡 This allows jump to get to the internet to install the necessary packages
 
-2. Update/upgrade, and install wireguard, iptables, and net-tools 
+2. Update/upgrade, and install wireguard, iptables, and net-tools (iptables is already installed)
 <br><code>sudo apt install iptables net-tools wireguard -y</code>
 
 3. Delete rule 999 on *edge01*
