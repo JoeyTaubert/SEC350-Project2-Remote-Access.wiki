@@ -89,7 +89,7 @@ PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERAD
 8. Initiate the tunnel (Need to complete up to step 2 on Peer 2 for this)
 <br><code>wg</code>
 <br>💡 Gets private/public key and listening port
-<br><code>wg set wg0 peer 3wulVVYff0mWJVsbxjU6nOE4YrQlPCEXed7h0fIKbng= allowed-ips 192.168.0.2/32 endpoint 10.0.17.118:41695</code>
+<br><code>wg set wg0 peer 3wulVVYff0mWJVsbxjU6nOE4YrQlPCEXed7h0fIKbng= allowed-ips 192.168.0.2</code>
 
 
 ## Peer 2 (Traveler)
@@ -103,16 +103,17 @@ PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERAD
 <pre>
 [Interface]
 PrivateKey = (redacted)
-Address = 192.168.0.2/32
-DNS = 10.0.17.118
+Address = 192.168.0.2/24
 
 [Peer]
 PublicKey = 3wulVVYff0mWJVsbxjU6nOE4YrQlPCEXed7h0fIKbng=
 AllowedIPs = 192.168.0.0/24
-Endpoint = 10.0.17.118:41695
+Endpoint = 10.0.17.118:33333
 </pre>
 
-5. Activate the tunnel
+5. Jump to step 12 of server configuration above
+
+6. Activate the tunnel
 
 ## Firewall Config
 ### edge01
