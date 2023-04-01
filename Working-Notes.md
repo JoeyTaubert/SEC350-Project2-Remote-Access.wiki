@@ -36,7 +36,7 @@ The WireGuard VPN protocol creates an encrypted tunnel between your computer and
 
 When it was released, it was released specifically for the Linux kernel. It did not need to work in the userspace at all. This allows WireGuard to work faster, and more securely. 
 
-### How to set up a WireGuard tunnel (SEE [FULL DOCUMENTATION](https://github.com/JoeyTaubert/SEC350-Project2-Remote-Access/wiki/Full-Documentation#how-to-set-up-wireguard-vpn-tunnel) FOR MY ACTUAL PROCEDURE, THIS IS JUST A SMALL SAMPLE)
+### How to set up a WireGuard tunnel (SEE [FULL DOCUMENTATION](https://github.com/JoeyTaubert/SEC350-Project2-Remote-Access/wiki/Full-Documentation#how-to-set-up-wireguard-vpn-tunnel) FOR MY ACTUAL PROCEDURE, THIS IS JUST A BASIC GENERAL EXAMPLE)
 1. Create private key using **wg genkey** tool (on both devices)
 <br><code>wg genkey > private</code>
 <br>💡 May need to specify **umask 077** prior
