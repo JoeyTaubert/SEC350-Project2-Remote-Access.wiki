@@ -55,7 +55,7 @@ PostDown = iptables -D FORWARD -i wg0 -j ACCEPT
 PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE
 </pre>
 
-Abijah helped me tailor this configuration for our RDP needs, we also must add a couple of more iptables rules:
+Abijah helped me tailor the iptables configuration for the network. The original 
 
 
 8. Change permissions on the privatekey and wg0.conf
@@ -131,6 +131,12 @@ RDP needs to be allowed into the MGMT network
 ## Other Useful Commands
 ### Remove a WireGuard peer on server
 <br><code>wg set wg0 peer (PUBKEY OF PEER) remove</code>
+### Save changes to wg0.conf
+<br><code>wg-quick down wg0 && sudo wg-quick up wg0</code>
 
-<br><code></code>
-💡
+## Credits
+[Server Setup](https://youtu.be/ZMqUyu53PbA)
+
+[Client Setup](https://youtu.be/u8w6jIdU39s)
+
+Abijah helped me with iptables rules in wg0.conf
