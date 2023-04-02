@@ -46,13 +46,10 @@ PrivateKey = (redacted)
 ## The PostDown rules run when the WireGuard Server stops the virtual VPN tunnel.
 ## Specify the command that allows traffic to leave the server and give the VPN clients access to the Internet. 
 
-PostUp = iptables -A FORWARD -i wg0 -j ACCEPT
-
-PostUp = iptables -t nat -A POSTROUTING -o ens160 -j MASQUERADE
-
-PostDown = iptables -D FORWARD -i wg0 -j ACCEPT
-
+PreUp = iptables -t nat -A PREROUTING -p tcp -d 192.168.0.1 --dport 3389 -j DNAT --to-destination 172.16.200.11:3389
+PreUp = iptables -t nat -A POSTROUTING -o ens160 -j MASQUERADE
 PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE
+PostDown = iptables -t nat -D PREROUTING -p tcp -d 192.168.0.1 --dport 3389 -j DNAT --to-destination 172.16.200.11:3389
 </pre>
 
 Abijah helped me tailor the iptables configuration for the network. The original 
@@ -99,7 +96,7 @@ Address = 192.168.0.2/24
 
 [Peer]
 PublicKey = tqTHYNoo/yWpq8GKdwwZLPrxJFHXnA1SnIHwIbkouFw=
-AllowedIPs = 192.168.0.0/24
+AllowedIPs = 0.0.0.0/1, 128.0.0.0/1
 Endpoint = 10.0.17.118:33333
 </pre>
 
@@ -125,8 +122,8 @@ Add a rule to allow port 33333 on WAN-to-DMZ firewall
 <br>set firewall name WAN-to-DMZ rule 33 protocol udp
 
 ### fw-mgmt
-RDP needs to be allowed into the MGMT network
-
+RDP needs to be allowed into the MGMT network (already done from tunneling RDP through SSH)
+![image](https://user-images.githubusercontent.com/71150744/229372463-7301fe7e-402a-4d2a-a706-1c6cdd20f5f5.png)
 
 ## Other Useful Commands
 ### Remove a WireGuard peer on server
@@ -139,4 +136,4 @@ RDP needs to be allowed into the MGMT network
 
 [Client Setup](https://youtu.be/u8w6jIdU39s)
 
-Abijah helped me with iptables rules in wg0.conf
+Abijah helped me with iptables rules in wg0.conf, as well as the "AllowedIPs" for the client config
