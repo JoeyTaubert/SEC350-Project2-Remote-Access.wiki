@@ -50,6 +50,10 @@ PreUp = iptables -t nat -A PREROUTING -p tcp -d 192.168.0.1 --dport 3389 -j DNAT
 PreUp = iptables -t nat -A POSTROUTING -o ens160 -j MASQUERADE
 PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE
 PostDown = iptables -t nat -D PREROUTING -p tcp -d 192.168.0.1 --dport 3389 -j DNAT --to-destination 172.16.200.11:3389
+
+[Peer]
+PublicKey = 3wulVVYff0mWJVsbxjU6nOE4YrQlPCEXed7h0fIKbng=
+AllowedIPs = 192.168.0.2/32
 </pre>
 
 Abijah helped me tailor the iptables configuration for the network. The original 
