@@ -122,6 +122,8 @@ Add a rule to allow port 33333 on WAN-to-DMZ firewall
 <br>set firewall name WAN-to-DMZ rule 33 protocol udp
 
 ### fw-mgmt
+RDP needs to be allowed into the MGMT network
+
 
 ## Other Useful Commands
 ### Remove a WireGuard peer on server
