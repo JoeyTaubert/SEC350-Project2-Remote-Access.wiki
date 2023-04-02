@@ -33,18 +33,9 @@
 7. Add the following config:
 <pre>
 [Interface]
-## Address : A private IP address for wg0 interface.
 Address = 192.168.0.1/24
- 
-## Specify the listening port of WireGuard
 ListenPort = 33333
- 
-## A privatekey of the server ( cat /etc/wireguard/privatekey)
 PrivateKey = (redacted)
-
-## The PostUp will run when the WireGuard Server starts the virtual VPN tunnel.
-## The PostDown rules run when the WireGuard Server stops the virtual VPN tunnel.
-## Specify the command that allows traffic to leave the server and give the VPN clients access to the Internet. 
 
 PreUp = iptables -t nat -A PREROUTING -p tcp -d 192.168.0.1 --dport 3389 -j DNAT --to-destination 172.16.200.11:3389
 PreUp = iptables -t nat -A POSTROUTING -o ens160 -j MASQUERADE
@@ -56,8 +47,11 @@ PublicKey = 3wulVVYff0mWJVsbxjU6nOE4YrQlPCEXed7h0fIKbng=
 AllowedIPs = 192.168.0.2/32
 </pre>
 
-Abijah helped me tailor the iptables configuration for the network. The original 
-
+These iptables rules are essential for forwarding RDP traffic to mgmt02. I used ChatGPT to help me understand exactly what is going on here. 
+* The Up/Down rules execute the commands based on when the interface is brought up or down. 
+* These rules are setting up a NAT rule to forward VPN traffic with destination port 3389 to 172.16.200.11:3389
+* This allows me to RDP to 192.168.0.1, which will be forwarded to 172.16.200.11.
+* Interestingly, I can also specify 172.16.200.11 in the RDP client, and this will also be forwarded properly. 
 
 8. Change permissions on the privatekey and wg0.conf
 <br><code>chmod 600 privatekey</code>
@@ -140,4 +134,4 @@ RDP needs to be allowed into the MGMT network (already done from tunneling RDP t
 
 [Client Setup](https://youtu.be/u8w6jIdU39s)
 
-Abijah helped me with iptables rules in wg0.conf, as well as the "AllowedIPs" for the client config
+Abijah helped me with iptables rules in wg0.conf, as well as the "AllowedIPs" for the client config.
