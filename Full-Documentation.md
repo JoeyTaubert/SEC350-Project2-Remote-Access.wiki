@@ -55,6 +55,9 @@ PostDown = iptables -D FORWARD -i wg0 -j ACCEPT
 PostDown = iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE
 </pre>
 
+Abijah helped me tailor this configuration for our RDP needs, we also must add a couple of more iptables rules:
+
+
 8. Change permissions on the privatekey and wg0.conf
 <br><code>chmod 600 privatekey</code>
 <br><code>chmod 600 wg0.conf</code>
