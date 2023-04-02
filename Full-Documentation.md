@@ -121,7 +121,7 @@ Add a rule to allow port 33333 on WAN-to-DMZ firewall
 
 ### fw-mgmt
 RDP needs to be allowed into the MGMT network (already done from tunneling RDP through SSH)
-![image](https://user-images.githubusercontent.com/71150744/229372463-7301fe7e-402a-4d2a-a706-1c6cdd20f5f5.png)
+<br>![image](https://user-images.githubusercontent.com/71150744/229375019-67dfc576-8365-4323-b7bf-d012c2ba4091.png)
 
 ## RDP 
 1. Open Remote Desktop Connection on Windows
