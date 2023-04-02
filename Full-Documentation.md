@@ -105,23 +105,32 @@ Endpoint = 10.0.17.118:33333
 ## Firewall Config
 ### edge01
 Port forward port of server (33333) to jump 
-<br>set nat destination rule 33 description WireGuard->JUMP
-<br>set nat destination rule 33 destination port 33333
-<br>set nat destination rule 33 inbound-interface eth0
-<br>set nat destination rule 33 protocol udp
-<br>set nat destination rule 33 translation address 172.16.50.4
-<br>set nat destination rule 33 translation port 33333
+<br><code>set nat destination rule 33 description WireGuard->JUMP</code>
+<br><code>set nat destination rule 33 destination port 33333</code>
+<br><code>set nat destination rule 33 inbound-interface eth0</code>
+<br><code>set nat destination rule 33 protocol udp</code>
+<br><code>set nat destination rule 33 translation address 172.16.50.4</code>
+<br><code>set nat destination rule 33 translation port 33333</code>
 
 Add a rule to allow port 33333 on WAN-to-DMZ firewall
-<br>set firewall name WAN-to-DMZ rule 33 action accept
-<br>set firewall name WAN-to-DMZ rule 33 desctiption "Allow 33333/udp"
-<br>set firewall name WAN-to-DMZ rule 33 destination address 172.16.50.4
-<br>set firewall name WAN-to-DMZ rule 33 destination port 33333
-<br>set firewall name WAN-to-DMZ rule 33 protocol udp
+<br><code>set firewall name WAN-to-DMZ rule 33 action accept</code>
+<br><code>set firewall name WAN-to-DMZ rule 33 desctiption "Allow 33333/udp"</code>
+<br><code>set firewall name WAN-to-DMZ rule 33 destination address 172.16.50.4</code>
+<br><code>set firewall name WAN-to-DMZ rule 33 destination port 33333</code>
+<br><code>set firewall name WAN-to-DMZ rule 33 protocol udp</code>
 
 ### fw-mgmt
 RDP needs to be allowed into the MGMT network (already done from tunneling RDP through SSH)
 ![image](https://user-images.githubusercontent.com/71150744/229372463-7301fe7e-402a-4d2a-a706-1c6cdd20f5f5.png)
+
+## RDP 
+1. Open Remote Desktop Connection on Windows
+
+2. Specify <code>192.168.0.1</code> OR <code>172.16.200.11</code>
+
+3. Sign in
+
+4. Done!
 
 ## Other Useful Commands
 ### Remove a WireGuard peer on server
@@ -134,4 +143,4 @@ RDP needs to be allowed into the MGMT network (already done from tunneling RDP t
 
 [Client Setup](https://youtu.be/u8w6jIdU39s)
 
-Abijah helped me with iptables rules in wg0.conf, as well as the "AllowedIPs" for the client config.
+Abijah helped me with iptables rules in wg0.conf, as well as the "AllowedIPs" for the client config. 
